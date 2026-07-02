@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
+<?import javafx.scene.image.ImageView?>
+
+<?import java.lang.String?>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.nhaccuatui.controller.HomeUserController">
+    <stylesheets>
+        <URL value="@../css/style.css" />
+    </stylesheets>
+
+    <!-- ==================== TRANG HOME ==================== -->
+    <BorderPane fx:id="homePane">
+        <!-- HEADER -->
+        <top>
+            <VBox styleClass="header" spacing="10">
+                <padding><Insets top="10" left="20" right="20" bottom="10"/></padding>
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="NCT" styleClass="logo"/>
+                    <TextField fx:id="searchField" promptText="Tìm kiếm bài hát, ca sĩ, playlist..." prefWidth="500" styleClass="search-bar"/>
+                    <HBox spacing="15" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+<!--                        <Button text="FREEVIP" styleClass="btn btn-warning btn-sm"/>-->
+                        <StackPane fx:id="avatarContainer">
+                            <Rectangle fx:id="avatarRect" width="32" height="32" styleClass="avatar"/>
+                        </StackPane>
+<!--                        <Button text="Settings" styleClass="btn btn-outline-light btn-sm"/>-->
+                    </HBox>
+                </HBox>
+            </VBox>
+        </top>
+
+        <!-- MAIN -->
+        <center>
+            <SplitPane dividerPositions="0.2">
+                <!-- Sidebar -->
+                <VBox styleClass="sidebar" spacing="15">
+                    <padding><Insets top="30" left="20" right="20" bottom="20"/></padding>
+                    <Label text="Mạng Xã Hội âm nhạc NCT" styleClass="section-title"/>
+                    <Separator styleClass="separator"/>
+                    <VBox spacing="8">
+                        <Button fx:id="exploreBtn" text="Khám Phá" styleClass="nav-btn "/>
+                        <Button fx:id="forYouBtn" text="Dành Cho Bạn" styleClass="nav-btn"/>
+                        <Button fx:id="myMusicBtn" text="Của Tôi" styleClass="nav-btn"/>
+                    </VBox>
+                    <Separator styleClass="separator"/>
+                    <VBox spacing="8">
+                        <Label text="THƯ VIỆN" styleClass="section-title"/>
+                        <Button fx:id="favoriteNavBtn" text="Bài hát Yêu thích" styleClass="nav-btn"/>
+                        <Button fx:id="recentNavBtn" text="Nghe gần đây" styleClass="nav-btn"/>
+                        <Button fx:id="myPlaylistBtn" text="Playlist của bạn" styleClass="nav-btn"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- Scroll Content -->
+                <ScrollPane fx:id="mainContent" fitToWidth="true" styleClass="main-content">
+                    <!-- Nội dung Home mặc định -->
+                    <VBox fx:id="homeContent" spacing="40" styleClass="p-5">
+                        <Label fx:id="greetingLabel" styleClass="greeting"/>
+
+                        <!-- Genre Cards - Load from DB -->
+                        <HBox fx:id="genreRow1" spacing="20" alignment="TOP_LEFT"/>
+                        <HBox fx:id="genreRow2" spacing="20" alignment="TOP_LEFT" style="-fx-padding: 10 0 0 0;"/>
+
+                        <!-- Bảng Xếp Hạng -->
+                        <VBox spacing="25">
+                            <Label text="Bảng Xếp Hạng" styleClass="section-header"/>
+                            <HBox spacing="20" alignment="TOP_LEFT">
+                                <!-- TOP 50 -->
+                                <VBox styleClass="chart-box top50" prefWidth="320">
+                                    <Label text="Top 50 Bài Hát Thịnh Hành"
+                                           styleClass="chart-title "
+                                           onMouseClicked="#showFullTop50"/>
+<!--                                    <Button text="Phát" styleClass="btn btn-success btn-sm mb-2"/>-->
+                                    <ListView fx:id="top50List" prefHeight="300" styleClass="chart-list"/>
+                                </VBox>
+
+                                <!-- NHẠC VIỆT -->
+                                <VBox styleClass="chart-box viet" prefWidth="320">
+                                    <Label text="Top 50 Nhạc Việt"
+                                           styleClass="chart-title "
+                                           onMouseClicked="#showFullViet"/>
+<!--                                    <Button text="Phát" styleClass="btn btn-success btn-sm mb-2"/>-->
+                                    <ListView fx:id="vietList" prefHeight="300" styleClass="chart-list"/>
+                                </VBox>
+
+                                <!-- REMIX -->
+                                <VBox styleClass="chart-box remix" prefWidth="320">
+                                    <Label text="Top 50 Remix"
+                                           styleClass="chart-title "
+                                           onMouseClicked="#showFullRemix"/>
+<!--                                    <Button text="Phát" styleClass="btn btn-success btn-sm mb-2"/>-->
+                                    <ListView fx:id="remixList" prefHeight="300" styleClass="chart-list"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- NGHỆ SĨ THỊNH HÀNH - NÚT PREV/NEXT ĐẸP -->
+                            <VBox spacing="15">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Nghệ Sĩ Thịnh Hành"
+                                           style="-fx-font-size: 20; -fx-font-weight: 700; -fx-text-fill: #ffffff;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+<!--                                    <Label text="Xem thêm"-->
+<!--                                           style="-fx-text-fill: #1db954; -fx-font-weight: 600; -fx-cursor: hand;"-->
+<!--                                           onMouseClicked="#showTopArtistsFull"/>-->
+                                </HBox>
+
+                                <!-- NÚT + SCROLLPANE -->
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <!-- NÚT TRÁI -->
+                                    <Button style="-fx-background-color: #2a2a2a; -fx-background-radius: 50; -fx-padding: 10; -fx-min-width: 40; -fx-min-height: 40; -fx-cursor: hand;"
+                                            onAction="#scrollArtistLeft">
+                                        <graphic>
+                                            <Label text="&lt;" style="-fx-font-size: 16; -fx-text-fill: #ffffff;"/>
+                                        </graphic>
+                                    </Button>
+
+                                    <!-- SCROLLPANE -->
+                                    <ScrollPane fx:id="artistScrollPane"
+                                                hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                                fitToHeight="true"
+                                                style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;">
+                                        <HBox fx:id="artistRow" spacing="25" alignment="CENTER_LEFT" style="-fx-padding: 0 10;"/>
+                                    </ScrollPane>
+
+                                    <!-- NÚT PHẢI -->
+                                    <Button style="-fx-background-color: #2a2a2a; -fx-background-radius: 50; -fx-padding: 10; -fx-min-width: 40; -fx-min-height: 40; -fx-cursor: hand;"
+                                            onAction="#scrollArtistRight">
+                                        <graphic>
+                                            <Label text="&gt;" style="-fx-font-size: 16; -fx-text-fill: #ffffff;"/>
+                                        </graphic>
+                                    </Button>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </SplitPane>
+        </center>
+
+        <!-- PLAYER -->
+        <bottom>
+            <VBox styleClass="player-bar"
+                  style="-fx-background-color: #161b22; -fx-border-color: #30363d; -fx-border-width: 1 0 0 0; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, -2);">
+                <padding>
+                    <Insets left="20" right="20" top="10" bottom="10"/>
+                </padding>
+
+                <!-- CHIA THEO TỈ LỆ 2-3-1 -->
+                <GridPane hgap="15" alignment="CENTER_LEFT">
+                    <columnConstraints>
+                        <!-- LEFT: 2 phần (33.33%) -->
+                        <ColumnConstraints percentWidth="30" hgrow="SOMETIMES"/>
+                        <!-- CENTER: 3 phần (50%) -->
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                        <!-- RIGHT: 1 phần (16.67%) -->
+                        <ColumnConstraints percentWidth="20" hgrow="NEVER"/>
+                    </columnConstraints>
+
+                    <!-- LEFT: COVER + TITLE + BUTTONS -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0">
+                        <ImageView fx:id="playerCover" fitWidth="50" fitHeight="50" preserveRatio="true"
+                                   style="-fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 1);"/>
+                        <VBox>
+                            <Label fx:id="currentSongTitle" text="Chọn bài"
+                                   style="-fx-text-fill: #e6edf3; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                            <Label fx:id="currentSongArtist" text=""
+                                   style="-fx-text-fill: #8b949e; -fx-font-size: 12px;"/>
+                        </VBox>
+                        <Button fx:id="likeBtn" text="❤"
+                                style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 5;"/>
+                        <Button fx:id="addToPlaylistBtn" text="+"
+                                style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 18px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 5;"/>
+                    </HBox>
+
+                    <!-- CENTER: CONTROLS + PROGRESS -->
+                    <VBox spacing="8" alignment="CENTER" GridPane.columnIndex="1">
+                        <!-- CONTROL BUTTONS -->
+                        <HBox spacing="20" alignment="CENTER">
+                            <Button fx:id="repeatBtn" text="🔀"
+                                    style="-fx-background-color: transparent; -fx-text-fill: #8b949e;-fx-border-color: #8b949e;-fx-border-width: 1.5;-fx-border-radius: 50;-fx-padding: 8 12; -fx-cursor: hand;"/>
+                            <Button fx:id="prevBtn" text="⏮"
+                                    style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 16px; -fx-cursor: hand; -fx-padding: 8;"/>
+                            <Button fx:id="playPauseBtn" text=" ▶ "
+                                    style="-fx-background-color: #1db954; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-background-radius: 50; -fx-padding: 12 24; -fx-cursor: hand;"/>
+                            <Button fx:id="nextBtn" text="⏭"
+                                    style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 16px; -fx-cursor: hand; -fx-padding: 8;"/>
+                            <Button fx:id="shuffleBtn" text="🔁"
+                                    style="-fx-background-color: transparent; -fx-text-fill: #8b949e;-fx-border-color: #8b949e;-fx-border-width: 1.5;-fx-border-radius: 50;-fx-padding: 8 12; -fx-cursor: hand;"/>
+                        </HBox>
+
+                        <!-- PROGRESS BAR -->
+                        <HBox spacing="10" alignment="CENTER">
+                            <Label fx:id="currentTime" text="00:00"
+                                   style="-fx-text-fill: #8b949e; -fx-font-size: 12px;"/>
+                            <Slider fx:id="progressSlider" prefWidth="400"/>
+                            <Label fx:id="totalTime" text="00:00"
+                                   style="-fx-text-fill: #8b949e; -fx-font-size: 12px;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- RIGHT: VOLUME + LYRICS -->
+                    <HBox spacing="10" alignment="CENTER_RIGHT" GridPane.columnIndex="2">
+                        <Button text="Vol"
+                                style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 12px; -fx-cursor: hand; -fx-padding: 5;"/>
+                        <Slider fx:id="volumeSlider" prefWidth="100"/>
+                        <Button fx:id="lyricsBtn" text="Lời"
+                                style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 12px; -fx-cursor: hand; -fx-padding: 5 10;"/>
+                    </HBox>
+                </GridPane>
+            </VBox>
+        </bottom>
+    </BorderPane>
+
+    <!-- LYRICS OVERLAY -->
+    <fx:include fx:id="lyricsInclude" source="lyrics-view.fxml" visible="false"/>
+    <fx:include fx:id="adminInclude" source="admin-panel.fxml" visible="false"/>
+</StackPane>

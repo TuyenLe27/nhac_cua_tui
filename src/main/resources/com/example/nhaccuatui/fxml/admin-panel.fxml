@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.PieChart?>
+<?import java.net.URL?>
+
+
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.nhaccuatui.controller.AdminPanelController">
+    <stylesheets>
+        <URL value="@../css/style.css"/>
+    </stylesheets>
+
+    <!-- HEADER -->
+    <top>
+        <VBox styleClass="header" spacing="10">
+            <padding><Insets top="10" left="20" right="20" bottom="10"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="ADMIN PANEL" styleClass="logo"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Button text="Back to Home" styleClass="btn btn-outline-light btn-sm" onAction="#goBackToHome"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <SplitPane dividerPositions="0.25">
+            <!-- SIDEBAR -->
+            <VBox styleClass="sidebar" spacing="15">
+                <padding><Insets top="30" left="20" right="20" bottom="20"/></padding>
+                <Label text="Quản lý hệ thống" styleClass="subtitle"/>
+                <Separator styleClass="separator"/>
+                <VBox spacing="8">
+                    <Button fx:id="dashboardBtn" text="Tổng quan" styleClass="nav-btn active"/>
+                    <Button fx:id="songsBtn" text="Bài hát" styleClass="nav-btn"/>
+                    <Button fx:id="usersBtn" text="Người dùng" styleClass="nav-btn"/>
+                    <Button fx:id="artistsBtn" text="Ca sĩ" styleClass="nav-btn"/>
+                    <Button fx:id="albumsBtn" text="Album" styleClass="nav-btn"/>
+                    <Button fx:id="genresBtn" text="Thể loại" styleClass="nav-btn"/>
+                </VBox>
+            </VBox>
+
+            <!-- CONTENT AREA -->
+            <ScrollPane fitToWidth="true" styleClass="main-content">
+                <VBox fx:id="contentArea" spacing="25" styleClass="p-5">
+
+                    <!-- DASHBOARD -->
+                    <VBox fx:id="dashboardPane" spacing="20">
+                        <Label text="Tổng quan hệ thống" styleClass="section-header"/>
+                        <HBox spacing="30" alignment="CENTER">
+                            <VBox styleClass="stat-box" alignment="CENTER" prefWidth="180">
+                                <Label fx:id="totalUsersLabel" text="0" styleClass="stat-value"/>
+                                <Label text="Người dùng" styleClass="stat-label"/>
+                            </VBox>
+                            <VBox styleClass="stat-box" alignment="CENTER" prefWidth="180">
+                                <Label fx:id="totalSongsLabel" text="0" styleClass="stat-value"/>
+                                <Label text="Bài hát" styleClass="stat-label"/>
+                            </VBox>
+                            <VBox styleClass="stat-box" alignment="CENTER" prefWidth="180">
+                                <Label fx:id="totalPlaysLabel" text="0" styleClass="stat-value"/>
+                                <Label text="Lượt nghe" styleClass="stat-label"/>
+                            </VBox>
+                        </HBox>
+                        <PieChart fx:id="pieChart" title="Phân bổ dữ liệu" prefHeight="300"/>
+                    </VBox>
+
+                    <!-- QUẢN LÝ BÀI HÁT -->
+                    <VBox fx:id="songsPane" spacing="15" visible="false">
+                        <Label text="Quản lý bài hát" styleClass="section-header"/>
+                        <VBox spacing="10">
+                            <TextField fx:id="songTitleField" promptText="Tên bài hát" prefWidth="250"/>
+                            <ComboBox fx:id="artistComboBox" promptText="Chọn ca sĩ" prefWidth="200"/>
+                            <ComboBox fx:id="albumComboBox" promptText="Chọn album" prefWidth="200"/>
+                            <ComboBox fx:id="genreComboBox" promptText="Chọn thể loại" prefWidth="200"/>
+
+                            <TextArea fx:id="lyricsArea" promptText="Lời bài hát" prefHeight="100" HBox.hgrow="ALWAYS"/>
+                            <HBox spacing="10">
+                                <Button text="Chọn file nhạc" styleClass="btn btn-sm btn-outline" onAction="#chooseSongFile"/>
+                                <Label fx:id="songFileLabel" text="Chưa chọn" styleClass="text-muted"/>
+                                <Button text="Chọn ảnh bìa" styleClass="btn btn-sm btn-outline" onAction="#chooseCoverFile"/>
+                                <Label fx:id="coverFileLabel" text="Chưa chọn" styleClass="text-muted"/>
+                            </HBox>
+                            <Button text="Upload / Cập nhật" styleClass="btn btn-success" onAction="#uploadSong"/>
+                        </VBox>
+                        <ListView fx:id="songListView" prefHeight="400"/>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Sửa" onAction="#editSong" styleClass="btn btn-warning btn-sm"/>
+                            <Button text="Xóa" onAction="#deleteSong" styleClass="btn btn-danger btn-sm"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- QUẢN LÝ NGƯỜI DÙNG -->
+                    <VBox fx:id="usersPane" spacing="15" visible="false">
+                        <Label text="Quản lý người dùng" styleClass="section-header"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="newEmailField" promptText="Email"/>
+                            <TextField fx:id="newPassField" promptText="Mật khẩu"/>
+                            <TextField fx:id="newNameField" promptText="Họ tên"/>
+                            <Button text="Thêm User" onAction="#addUser" styleClass="btn btn-success btn-sm"/>
+                        </HBox>
+                        <ListView fx:id="userListView" prefHeight="400"/>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Xóa" onAction="#deleteUser" styleClass="btn btn-danger btn-sm"/>
+                            <Button text="Đặt Admin" onAction="#promoteUser" styleClass="btn btn-warning btn-sm"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- QUẢN LÝ CA SĨ -->
+                    <VBox fx:id="artistsPane" spacing="15" visible="false">
+                        <Label text="Quản lý ca sĩ" styleClass="section-header"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="artistNameField" promptText="Tên ca sĩ"/>
+                            <TextField fx:id="artistBioField" promptText="Tiểu sử" HBox.hgrow="ALWAYS"/>
+                            <Button text="Thêm" onAction="#addArtist" styleClass="btn btn-success btn-sm"/>
+                        </HBox>
+                        <ListView fx:id="artistListView" prefHeight="400"/>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Sửa" onAction="#editArtist" styleClass="btn btn-warning btn-sm"/>
+                            <Button text="Xóa" onAction="#deleteArtist" styleClass="btn btn-danger btn-sm"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- QUẢN LÝ ALBUM -->
+                    <VBox fx:id="albumsPane" spacing="15" visible="false">
+                        <Label text="Quản lý album" styleClass="section-header"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="albumTitleField" promptText="Tên album"/>
+                            <ComboBox fx:id="albumArtistComboBox" promptText="Ca sĩ"/>
+                            <TextField fx:id="albumYearField" promptText="Năm phát hành"/>
+                            <Button text="Thêm" onAction="#addAlbum" styleClass="btn btn-success btn-sm"/>
+                        </HBox>
+                        <ListView fx:id="albumListView" prefHeight="400"/>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Sửa" onAction="#editAlbum" styleClass="btn btn-warning btn-sm"/>
+                            <Button text="Xóa" onAction="#deleteAlbum" styleClass="btn btn-danger btn-sm"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- QUẢN LÝ THỂ LOẠI -->
+                    <VBox fx:id="genresPane" spacing="15" visible="false">
+                        <Label text="Quản lý thể loại" styleClass="section-header"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="genreNameField" promptText="Tên thể loại"/>
+                            <Button text="Thêm" onAction="#addGenre" styleClass="btn btn-success btn-sm"/>
+                        </HBox>
+                        <ListView fx:id="genreListView" prefHeight="400"/>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Sửa" onAction="#editGenre" styleClass="btn btn-warning btn-sm"/>
+                            <Button text="Xóa" onAction="#deleteGenre" styleClass="btn btn-danger btn-sm"/>
+                        </HBox>
+                    </VBox>
+
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+</BorderPane>

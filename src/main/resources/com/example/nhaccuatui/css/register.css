@@ -1,0 +1,100 @@
+/* ==========================
+   Root Container
+   ========================== */
+.register-container {
+    -fx-background-color: linear-gradient(to bottom, #0d1117, #161b22);
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-alignment: center;
+}
+
+/* ==========================
+   Title & Subtitle
+   ========================== */
+.register-title {
+    -fx-text-fill: #1db954; /* Spotify green */
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 0;
+}
+
+.register-subtitle {
+    -fx-text-fill: #666;
+    -fx-font-size: 14px;
+}
+
+/* ==========================
+   Input Fields
+   ========================== */
+.register-input {
+    -fx-pref-width: 320px;
+    -fx-pref-height: 45px;
+    -fx-background-color: #0d1117;
+    -fx-border-color: #30363d;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #e6edf3;
+    -fx-font-size: 14px;
+    -fx-prompt-text-fill: #8b949e;
+    -fx-padding: 0 10 0 10;
+}
+
+.register-input:focused {
+    -fx-border-color: #1db954;
+    -fx-effect: dropshadow(three-pass-box, rgba(29,185,84,0.4), 5, 0, 0, 0);
+}
+
+/* ==========================
+   Register Button
+   ========================== */
+.register-button {
+    -fx-background-color: #1db954;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-background-radius: 8;
+    -fx-pref-width: 300px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.register-button:hover {
+    -fx-background-color: #1ed760;
+}
+
+.register-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* ==========================
+   Login Redirect Section
+   ========================== */
+.login-box {
+    -fx-spacing: 5;
+}
+
+.login-label {
+    -fx-text-fill: #666;
+    -fx-font-size: 13px;
+}
+
+.login-link {
+    -fx-text-fill: #58a6ff;
+    -fx-font-weight: bold;
+    -fx-underline: false;
+}
+
+.login-link:hover {
+    -fx-text-fill: #79c0ff;
+    -fx-underline: true;
+}
+
+/* ==========================
+   Error Label
+   ========================== */
+.error-label {
+    -fx-text-fill: #ff6b6b;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}

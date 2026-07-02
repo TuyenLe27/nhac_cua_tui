@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import java.net.URL?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.effect.DropShadow?>
+<VBox fx:id="lyricsContainer" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.nhaccuatui.controller.LyricsController"
+      styleClass="lyrics-page" spacing="0">
+
+    <stylesheets>
+        <URL value="@../css/style.css" />
+    </stylesheets>
+
+    <!-- HEADER -->
+    <HBox alignment="CENTER_LEFT" spacing="20"
+          style="
+          -fx-background-color: #161b22;
+          -fx-padding: 20 30 10 30;
+          -fx-border-color: #30363d;
+          -fx-border-width: 0 0 1 0;
+          -fx-alignment: center-left;
+      ">
+        <Button text="Back" onAction="#goBack"
+                style="
+                -fx-background-color: transparent;
+                -fx-text-fill: #ffffff;
+                -fx-border-color: #ffffff;
+                -fx-border-width: 1.5;
+                -fx-border-radius: 8;
+                -fx-padding: 8 16;
+                -fx-font-weight: 600;
+                -fx-cursor: hand;
+                -fx-background-radius: 8;
+            ">
+            <effect>
+                <DropShadow color="#000000" radius="5" spread="0.1"/>
+            </effect>
+        </Button>
+        <Label fx:id="lyricsTitle" text="Tên bài hát"
+               style="
+               -fx-font-size: 24px;
+               -fx-font-weight: 700;
+               -fx-text-fill: #ffffff;
+               -fx-padding: 0 0 0 10;
+           "/>
+    </HBox>
+
+    <!-- CONTENT -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="
+                -fx-background-color: transparent;
+                -fx-padding: 20;
+                -fx-border-color: transparent;
+            ">
+        <VBox spacing="20" alignment="CENTER"
+              style="
+              -fx-padding: 20;
+              -fx-alignment: center;
+          ">
+            <!-- Ảnh bìa -->
+            <ImageView fx:id="lyricsCover" fitWidth="300" fitHeight="300" preserveRatio="true"
+                       style="
+                       -fx-background-radius: 20;
+                       -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 20, 0, 0, 10);
+                   "/>
+
+            <!-- Lời bài hát -->
+            <TextArea fx:id="lyricsText" wrapText="true" editable="false" prefHeight="600"
+                      style="
+                      -fx-background-color: transparent;
+                      -fx-text-fill: #e0e0e0;
+                      -fx-font-size: 16px;
+                      -fx-font-family: 'Georgia', serif;
+                      -fx-padding: 20;
+                      -fx-alignment: center;
+                      -fx-prompt-text-fill: #888888;
+                      -fx-border-color: transparent;
+                  ">
+                <effect>
+                    <DropShadow color="#000000" radius="3"/>
+                </effect>
+            </TextArea>
+        </VBox>
+    </ScrollPane>
+
+    <!-- PLAYER BAR - ĐẦY ĐỦ NHƯ HOME, KHÔNG CÓ NÚT LỜI -->
+    <!-- PLAYER BAR (ĐÃ THÊM fx:id CHO TẤT CẢ) -->
+    <VBox styleClass="player-bar"
+          style="-fx-background-color: #161b22; -fx-border-color: #30363d; -fx-border-width: 1 0 0 0; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, -2);">
+        <padding>
+            <Insets left="20" right="20" top="10" bottom="10"/>
+        </padding>
+
+        <!-- CHIA THEO TỈ LỆ 2-3-1 -->
+        <GridPane hgap="15" alignment="CENTER_LEFT">
+            <columnConstraints>
+                <!-- LEFT: 2 phần (33.33%) -->
+                <ColumnConstraints percentWidth="30" hgrow="SOMETIMES"/>
+                <!-- CENTER: 3 phần (50%) -->
+                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                <!-- RIGHT: 1 phần (16.67%) -->
+                <ColumnConstraints percentWidth="20" hgrow="NEVER"/>
+            </columnConstraints>
+
+            <!-- LEFT: COVER + TITLE + BUTTONS -->
+            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="0">
+                <ImageView fx:id="playerCover" fitWidth="50" fitHeight="50" preserveRatio="true"
+                           style="-fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 1);"/>
+                <VBox>
+                    <Label fx:id="currentSongTitle" text="Chọn bài"
+                           style="-fx-text-fill: #e6edf3; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <Label fx:id="currentSongArtist" text=""
+                           style="-fx-text-fill: #8b949e; -fx-font-size: 12px;"/>
+                </VBox>
+                <Button fx:id="likeBtn" text="❤"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 18px; -fx-cursor: hand; -fx-padding: 5;"/>
+                <Button fx:id="addToPlaylistBtn" text="+"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 18px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 5;"/>
+            </HBox>
+
+            <!-- CENTER: CONTROLS + PROGRESS -->
+            <VBox spacing="8" alignment="CENTER" GridPane.columnIndex="1">
+                <!-- CONTROL BUTTONS -->
+                <HBox spacing="20" alignment="CENTER">
+                    <Button fx:id="repeatBtn" text="🔀"
+                            style="-fx-background-color: transparent; -fx-text-fill: #8b949e;-fx-border-color: #8b949e;-fx-border-width: 1.5;-fx-border-radius: 50;-fx-padding: 8 12; -fx-cursor: hand;"/>
+                    <Button fx:id="prevBtn" text="⏮"
+                            style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 16px; -fx-cursor: hand; -fx-padding: 8;"/>
+                    <Button fx:id="playPauseBtn" text=" ▶ "
+                            style="-fx-background-color: #1db954; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-background-radius: 50; -fx-padding: 12 24; -fx-cursor: hand;"/>
+                    <Button fx:id="nextBtn" text="⏭"
+                            style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 16px; -fx-cursor: hand; -fx-padding: 8;"/>
+                    <Button fx:id="shuffleBtn" text="🔁"
+                            style="-fx-background-color: transparent; -fx-text-fill: #8b949e;-fx-border-color: #8b949e;-fx-border-width: 1.5;-fx-border-radius: 50;-fx-padding: 8 12; -fx-cursor: hand;"/>
+                </HBox>
+
+                <!-- PROGRESS BAR -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Label fx:id="currentTime" text="00:00"
+                           style="-fx-text-fill: #8b949e; -fx-font-size: 12px;"/>
+                    <Slider fx:id="progressSlider" prefWidth="400"/>
+                    <Label fx:id="totalTime" text="00:00"
+                           style="-fx-text-fill: #8b949e; -fx-font-size: 12px;"/>
+                </HBox>
+            </VBox>
+
+            <!-- RIGHT: VOLUME + LYRICS -->
+            <HBox spacing="10" alignment="CENTER_RIGHT" GridPane.columnIndex="2">
+                <Button text="Vol"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 12px; -fx-cursor: hand; -fx-padding: 5;"/>
+                <Slider fx:id="volumeSlider" prefWidth="100"/>
+<!--                <Button fx:id="lyricsBtn" text="Lời"-->
+<!--                        style="-fx-background-color: transparent; -fx-text-fill: #8b949e; -fx-font-size: 12px; -fx-cursor: hand; -fx-padding: 5 10;"/>-->
+            </HBox>
+        </GridPane>
+    </VBox>
+</VBox>

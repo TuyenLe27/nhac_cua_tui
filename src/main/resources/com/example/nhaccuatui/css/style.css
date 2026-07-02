@@ -1,0 +1,396 @@
+/* ====================== ROOT & GLOBAL ====================== */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-background-color: linear-gradient(to bottom, #0d1117, #161b22);
+    -fx-text-fill: #e6edf3;
+}
+/* ====================== TYPOGRAPHY ====================== */
+.logo {
+    -fx-text-fill: #1db954;      /* Màu xanh Spotify */
+    -fx-font-size: 32px;         /* Cỡ chữ lớn */
+    -fx-font-weight: bold;       /* In đậm */
+    -fx-letter-spacing: 1px;     /* Giãn khoảng cách giữa các chữ nhẹ */
+}
+.greeting, .section-header, .chart-title, .lyrics-song-title { -fx-text-fill: #e6edf3; -fx-font-size: 32px; }
+.section-title, .song-artist, .time { -fx-text-fill: #8b949e; }
+/* ====================== LAYOUT ====================== */
+.header, .player-bar { -fx-background-color: #161b22; -fx-border-color: #30363d; }
+.sidebar, .main-content { -fx-background-color: #0d1117; -fx-border-color: #30363d; }
+/* ====================== BUTTONS ====================== */
+.btn {
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease;
+}
+
+.btn:hover {
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.btn-sm {
+    -fx-padding: 6 12;
+    -fx-font-size: 12px;
+}
+
+.btn-outline-light {
+    -fx-background-color: transparent;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-outline-light:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-success {
+    -fx-background-color: #1db954;
+    -fx-text-fill: white;
+}
+
+.btn-success:hover {
+    -fx-background-color: #1db954;
+}
+
+.btn-warning {
+    -fx-background-color: #ff9f1c;
+    -fx-text-fill: white;
+}
+
+.btn-warning:hover {
+    -fx-background-color: #ffb84d;
+}
+
+.btn-danger {
+    -fx-background-color: #e63946;
+    -fx-text-fill: white;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #1db954;
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #b3b3b3;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 15;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+
+.nav-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: #ffffff;
+}
+
+.nav-btn.active {
+    -fx-background-color: #ff6b6b;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+
+.create-playlist {
+    -fx-text-fill: #ff6b6b;
+    -fx-border-color: #ff6b6b;
+    -fx-border-width: 1.5;
+    -fx-background-color: transparent;
+}
+
+.create-playlist:hover {
+    -fx-background-color: rgba(255, 107, 107, 0.1);
+}
+
+/* ====================== INPUTS ====================== */
+.search-bar {
+    -fx-background-color: #2a2a2a;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #888888;
+    -fx-background-radius: 30;
+    -fx-padding: 12 20;
+    -fx-font-size: 15px;
+    -fx-border-color: #444444;
+    -fx-border-width: 1;
+    -fx-border-radius: 30;
+}
+
+.search-bar:focused {
+    -fx-border-color: #1db954;
+    -fx-effect: dropshadow(gaussian, #1db954, 8, 0.3, 0, 0);
+}
+
+/* ====================== PLAYER ====================== */
+.song-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #ffffff;
+}
+
+.song-artist {
+    -fx-font-size: 12px;
+    -fx-text-fill: #b3b3b3;
+}
+
+.time {
+    -fx-font-size: 12px;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Consolas", monospace;
+}
+
+.progress-bar {
+    -fx-accent: #ff6b6b;
+}
+
+.progress-bar .track {
+    -fx-background-color: #444444;
+}
+
+.volume-slider {
+    -fx-accent: #ff6b6b;
+}
+
+.volume-slider .track {
+    -fx-background-color: #444444;
+}
+
+.song-cover-placeholder {
+    -fx-fill: #333333;
+    -fx-stroke: #555555;
+    -fx-stroke-width: 1;
+}
+
+/* ====================== CHARTS & LISTS ====================== */
+.chart-box {
+    -fx-background-color: #1a1a1a;
+    -fx-background-radius: 12;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 3);
+}
+
+.chart-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 0 0 10 0;
+}
+
+.chart-list {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 5;
+}
+
+.chart-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 8 10;
+    -fx-text-fill: #e0e0e0;
+    -fx-font-size: 13px;
+}
+
+/*.chart-list .list-cell:hover {*/
+/*    -fx-background-color: rgba(255, 107, 107, 0.15);*/
+/*    -fx-background-radius: 6;*/
+/*}*/
+
+/*.chart-list .list-cell:selected {*/
+/*    -fx-background-color: #ff6b6b;*/
+/*    -fx-text-fill: white;*/
+/*}*/
+
+/* ====================== GENRE CARDS ====================== */
+.playlist-card {
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 15, 0, 0, 5);
+    -fx-cursor: hand;
+    -fx-transition: transform 0.3s ease;
+}
+
+.playlist-card:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, #ff6b6b, 20, 0.4, 0, 0);
+}
+
+.card-image {
+    -fx-background-radius: 10;
+}
+
+.card-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 10 0 0 0;
+    -fx-alignment: CENTER;
+}
+
+/* ====================== LYRICS PAGE ====================== */
+.lyrics-page {
+    -fx-background-color: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+}
+
+.lyrics-header {
+    -fx-background-color: #1a1a1a;
+    -fx-padding: 20 30;
+    -fx-border-color: #333333;
+    -fx-border-width: 0 0 1 0;
+}
+
+.lyrics-song-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+}
+
+.lyrics-content {
+    -fx-background-color: transparent;
+}
+
+.lyrics-cover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 20, 0, 0, 10);
+    -fx-background-radius: 20;
+}
+
+.lyrics-text {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e0e0e0;
+    -fx-font-size: 16px;
+    -fx-font-family: "Georgia", serif;
+    -fx-padding: 20;
+    -fx-alignment: CENTER;
+}
+
+.lyrics-text:focused {
+    -fx-highlight-fill: #ff6b6b;
+    -fx-highlight-text-fill: white;
+}
+
+/* ====================== SEPARATORS ====================== */
+.separator {
+    -fx-background-color: #333333;
+    -fx-pref-height: 1;
+}
+
+/* ====================== SCROLLBAR ====================== */
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #444444;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #ff6b6b;
+}
+
+
+
+/* ====================== QUALITY LABEL ====================== */
+.quality {
+    -fx-font-size: 11px;
+    -fx-text-fill: #1db954;
+    -fx-font-weight: 600;
+}
+
+/* ====================== TOOLTIP ====================== */
+.tooltip {
+    -fx-background-color: #2a2a2a;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 8;
+    -fx-background-radius: 6;
+}
+
+/* ====================== AVATAR - TRÒN, ĐẸP, HOVER MƯỢT ====================== */
+.avatar {
+    -fx-fill: #ff6b6b;
+    -fx-arc-width: 40;
+    -fx-arc-height: 40;
+    -fx-stroke: #ffffff;
+    -fx-stroke-width: 2.5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-transition: all 0.25s ease;
+}
+
+.avatar:hover {
+    -fx-effect: dropshadow(gaussian, #ff6b6b, 15, 0.5, 0, 0);
+    -fx-scale-x: 1.08;
+    -fx-scale-y: 1.08;
+}
+/*!* ====================== LIKE BUTTON - ĐỎ KHI ĐÃ YÊU THÍCH ====================== *!*/
+/*.like-btn {*/
+/*    -fx-background-radius: 20;*/
+/*    -fx-padding: 8 16;*/
+/*    -fx-font-size: 12.5px;*/
+/*    -fx-font-weight: 600;*/
+/*    -fx-background-color: transparent;*/
+/*    -fx-text-fill: #ffffff;*/
+/*    -fx-border-radius: 20;*/
+/*    -fx-border-width: 1.5;*/
+/*    -fx-border-color: #ffffff;*/
+/*    -fx-cursor: hand;*/
+/*    -fx-transition: all 0.2s ease;*/
+/*}*/
+
+/*.like-btn:hover {*/
+/*    -fx-background-color: rgba(255, 255, 255, 0.12);*/
+/*}*/
+
+/*!* KHI ĐÃ YÊU THÍCH - MÀU ĐỎ *!*/
+/*.like-btn-active {*/
+/*    -fx-background-color: #ff6b6b !important;*/
+/*    -fx-border-color: #ff6b6b !important;*/
+/*    -fx-text-fill: white !important;*/
+/*    -fx-effect: dropshadow(gaussian, #ff6b6b, 10, 0.4, 0, 0) !important;*/
+/*}*/
+
+/*.like-btn-active:hover {*/
+/*    -fx-background-color: #ff5252 !important;*/
+/*    -fx-effect: dropshadow(gaussian, #ff5252, 15, 0.5, 0, 0) !important;*/
+/*}*/
+/* ====================== CHART LIST CELL - GIỐNG NHACCUATUI ====================== */
+.chart-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 10 12;
+    -fx-background-radius: 8;
+    -fx-transition: all 0.2s ease;
+}
+
+.chart-list .list-cell:hover {
+    -fx-background-color: rgba(255, 107, 107, 0.15);
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 107, 0.3), 8, 0, 0, 2);
+}
+
+.chart-list .list-cell .chart-song-title {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #e6edf3;
+}
+
+.chart-list .list-cell .chart-song-artist {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #8b949e;
+}
+
+/* Hover cho tiêu đề bảng xếp hạng */
+.clickable-title {
+    -fx-cursor: hand;
+    -fx-underline: false;
+}
+
+.clickable-title:hover {
+    -fx-text-fill: #1db954;
+    -fx-underline: true;
+}

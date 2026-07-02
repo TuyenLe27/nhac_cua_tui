@@ -1,0 +1,111 @@
+/* src/main/resources/com/example/nhaccuatui/css/style.css */
+
+/* ====================== ROOT & TYPO ====================== */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background: linear-gradient(to bottom, #0d1117, #161b22);
+    -fx-text-fill: #e6edf3;
+}
+
+.logo { -fx-text-fill: #1db954; -fx-font-size: 32px; -fx-font-weight: bold; -fx-letter-spacing: 1px; }
+.greeting, .section-header, .chart-title, .lyrics-song-title { -fx-text-fill: #e6edf3; -fx-font-weight: 700; }
+.section-title, .song-artist, .time { -fx-text-fill: #8b949e; -fx-font-size: 12px; }
+.time { -fx-font-family: "Consolas", monospace; }
+
+/* ====================== LAYOUT ====================== */
+.header, .player-bar { -fx-background-color: #161b22; -fx-border-color: #30363d; -fx-border-width: 1 0 0 0; }
+.sidebar, .main-content { -fx-background-color: #0d1117; -fx-border-color: #30363d; }
+.player-bar { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, -2); }
+
+/* ====================== BUTTONS ====================== */
+.btn { -fx-background-radius: 8; -fx-padding: 8 16; -fx-font-weight: 600; -fx-cursor: hand; }
+.btn:hover { -fx-scale-x: 1.03; -fx-scale-y: 1.03; }
+.btn-sm { -fx-padding: 6 12; -fx-font-size: 12px; }
+
+.btn-outline-light { -fx-background-color: transparent; -fx-border-color: #fff; -fx-border-width: 1.5; -fx-text-fill: #fff; }
+.btn-outline-light:hover { -fx-background-color: rgba(255,255,255,0.1); }
+
+.btn-success { -fx-background-color: #1db954; -fx-text-fill: white; }
+.btn-success:hover { -fx-background-color: #1ed760; }
+
+.btn-warning { -fx-background-color: #ff9f1c; -fx-text-fill: white; }
+.btn-warning:hover { -fx-background-color: #ffb84d; }
+
+.btn-danger { -fx-background-color: #e63946; -fx-text-fill: white; }
+.btn-danger:hover { -fx-background-color: #ff5252; }
+
+.nav-btn {
+    -fx-background-color: transparent; -fx-text-fill: #b3b3b3; -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 15; -fx-font-size: 14px; -fx-font-weight: 500; -fx-cursor: hand;
+}
+.nav-btn:hover { -fx-background-color: rgba(255,255,255,0.1); -fx-text-fill: #fff; }
+.nav-btn.active { -fx-background-color: #ff6b6b; -fx-text-fill: white; -fx-font-weight: 700; }
+
+.create-playlist { -fx-text-fill: #ff6b6b; -fx-border-color: #ff6b6b; -fx-border-width: 1.5; -fx-background-color: transparent; }
+.create-playlist:hover { -fx-background-color: rgba(255,107,107,0.1); }
+
+/* ====================== INPUTS ====================== */
+.search-bar {
+    -fx-background-color: #2a2a2a; -fx-text-fill: #fff; -fx-prompt-text-fill: #888;
+    -fx-background-radius: 30; -fx-padding: 12 20; -fx-font-size: 15px;
+    -fx-border-color: #444; -fx-border-width: 1; -fx-border-radius: 30;
+}
+.search-bar:focused { -fx-border-color: #1db954; -fx-effect: dropshadow(gaussian, #1db954, 8, 0.3, 0, 0); }
+
+/* ====================== PLAYER ====================== */
+.song-title { -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #fff; }
+.song-cover-placeholder { -fx-fill: #333; -fx-stroke: #555; -fx-stroke-width: 1; }
+
+/* ====================== CHARTS & LISTS ====================== */
+.chart-box { -fx-background-color: #1a1a1a; -fx-background-radius: 12; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 3); }
+.chart-title { -fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #fff; -fx-padding: 0 0 10 0; }
+.chart-list { -fx-background-color: transparent; }
+.chart-list .list-cell { -fx-background-color: transparent; -fx-padding: 8 10; -fx-font-size: 13px; -fx-text-fill: #e0e0e0; }
+
+/* ====================== CARDS ====================== */
+.playlist-card {
+    -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 15, 0, 0, 5); -fx-cursor: hand;
+}
+.playlist-card:hover { -fx-scale-x: 1.05; -fx-scale-y: 1.05; -fx-effect: dropshadow(gaussian, #ff6b6b, 20, 0.4, 0, 0); }
+.card-image { -fx-background-radius: 10; }
+.card-title { -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #fff; -fx-alignment: CENTER; }
+
+/* ====================== LYRICS PAGE ====================== */
+.lyrics-page { -fx-background: linear-gradient(to bottom, #1a1a1a, #0f0f0f); }
+.lyrics-header { -fx-background-color: #1a1a1a; -fx-padding: 20 30; -fx-border-color: #333; -fx-border-width: 0 0 1 0; }
+.lyrics-song-title { -fx-font-size: 24px; -fx-font-weight: 700; -fx-text-fill: #fff; }
+.lyrics-cover { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 20, 0, 0, 10); -fx-background-radius: 20; }
+.lyrics-text {
+    -fx-background-color: transparent; -fx-text-fill: #e0e0e0; -fx-font-size: 16px;
+    -fx-font-family: "Georgia", serif; -fx-padding: 20; -fx-alignment: CENTER;
+}
+.lyrics-text:focused { -fx-highlight-fill: #1db954; -fx-highlight-text-fill: white; }
+
+/* ====================== SCROLLBAR ====================== */
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 8; }
+.scroll-bar:vertical .thumb { -fx-background-color: #444; -fx-background-radius: 4; }
+.scroll-bar:vertical .thumb:hover { -fx-background-color: #1db954; }
+
+/* ====================== TOOLTIP & AVATAR ====================== */
+.tooltip { -fx-background-color: #2a2a2a; -fx-text-fill: white; -fx-font-size: 12px; -fx-padding: 8; -fx-background-radius: 6; }
+.avatar {
+    -fx-fill: #ff6b6b; -fx-arc-width: 40; -fx-arc-height: 40; -fx-stroke: #fff; -fx-stroke-width: 2.5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 2); -fx-cursor: hand;
+}
+.avatar:hover { -fx-effect: dropshadow(gaussian, #ff6b6b, 15, 0.5, 0, 0); -fx-scale-x: 1.08; -fx-scale-y: 1.08; }
+
+/* ====================== LIKE BUTTON (BỎ COMMENT) ====================== */
+.like-btn {
+    -fx-background-radius: 20; -fx-padding: 8 16; -fx-font-size: 12.5px; -fx-font-weight: 600;
+    -fx-background-color: transparent; -fx-text-fill: #fff; -fx-border-radius: 20;
+    -fx-border-width: 1.5; -fx-border-color: #fff; -fx-cursor: hand;
+}
+.like-btn:hover { -fx-background-color: rgba(255,255,255,0.12); }
+.like-btn-active {
+    -fx-background-color: #ff6b6b !important; -fx-border-color: #ff6b6b !important;
+    -fx-text-fill: white !important; -fx-effect: dropshadow(gaussian, #ff6b6b, 10, 0.4, 0, 0) !important;
+}
+.like-btn-active:hover {
+    -fx-background-color: #ff5252 !important; -fx-effect: dropshadow(gaussian, #ff5252, 15, 0.5, 0, 0) !important;
+}
